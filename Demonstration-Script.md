@@ -41,6 +41,7 @@ Pywikibot depends on the Python "requests" package.  If you are running Python 2
 ### 6. Clone the Wikibase docker image repository
 
 ```
+cd ~
 git clone https://github.com/wmde/wikibase-docker.git
 ```
 
