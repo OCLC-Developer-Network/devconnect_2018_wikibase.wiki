@@ -1,4 +1,6 @@
-### Create an AWS EC2 instance
+This script was used in the webinar to demonstrate how to install and launch Wikibase and related applications using Docker.  Steps 1 through 3 were not part of the demonstration, but are in these notes for those who want to try and replicate the process and want to try this in the Amazon EC2 cloud and/or are looking for guidance on installing Docker and Python.
+
+### 1. Create an AWS EC2 instance
 
 * Use this image: Amazon Linux AMI 2018.03.0 (HVM), SSD Volume Type - ami-0b59bfac6be064b78.  
 * Configure it as a “t2.large” instance (to get sufficient memory for Wikibase and the Query engine), with the default 8GB of storage (which should be plenty until working with larger datasets)
@@ -8,7 +10,7 @@ Connect to your EC2 instance via SSH with a private key, and logon with username
 
 The following steps should work with any Linux or Mac machine, and may work in a virtual Linux machine under Windows:
 
-### Install Docker
+### 2. Install Docker
 
 * Update installed packages with `sudo yum update -y`
 * Install the most recent Docker Community Edition package with `sudo yum install -y docker`
@@ -17,20 +19,20 @@ The following steps should work with any Linux or Mac machine, and may work in a
 * Log out and log back in again to pick up the new docker group permissions. 
 * Verify that the ec2-user can run Docker commands without sudo, with `docker info`
   
-### Install docker-compose
+### 3. Install docker-compose
 
 ```
 sudo curl -L "https://github.com/docker/compose/releases/download/1.22.0/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose
 sudo chmod +x /usr/local/bin/docker-compose
 ```
   
-### Install git
+### 4. Install git
 
 ```
 sudo yum install git
 ```
      
-### Clone the Wikibase docker image repository
+### 5. Clone the Wikibase docker image repository
 
 ```
 git clone https://github.com/wmde/wikibase-docker.git
@@ -51,7 +53,7 @@ We want to create a "bot password" associated with the Admin account, for Pywiki
 
 You should see a new bot password, something like "bot@rer5mtkvfvhui36ata36ac7nrmfaclrn".  Make a note of that, as you'll need it later when we configure Pywikibot.
 
-### Install Pywikibot
+### 6. Install Pywikibot
 
 Pywikibot is a Python library that provides support for creating and editing entity data in Wikibase.  Documentation is here: https://www.mediawiki.org/wiki/Manual:Pywikibot/Installation
 
@@ -68,7 +70,7 @@ git clone --recursive https://gerrit.wikimedia.org/r/pywikibot/core.git
 cd core
 ```
 
-### Configuring Pywikibot
+### 7. Configuring Pywikibot
 
 Pywikibot is designed to work with any one of a number of "families" of wikis.  Out of the box, it's configured to work with Wikipedia, Wikidata, and assorted other wikis.  We're launching our own brand new wiki, which it doesn't yet know about. So we'll want to create a family configuration.  Run this script:
 
@@ -100,7 +102,7 @@ Finally, in the core directory create a file named "password", and enter your Wi
 ("Admin", "bot@2li3nfhikmtu9c0pev15om7c9lik3vqc")
 ```
 
-### Loading sample data for properties and items
+### 8. Loading sample data for properties and items
 
 This project includes a Python script that reads in pre-assembled sample data for Wikibase items and properties from tab-delimited text files, and uses Pywikibot to create the entities in our Wikibase instance.  By convention, user-developed scripts that interact with Pywikibot are stored in its core/scripts/userscripts path.  To retrieve the sample script and data files and copy them to that path, change to that path and send this git command to download the files: 
 
