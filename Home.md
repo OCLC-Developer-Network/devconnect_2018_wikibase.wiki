@@ -8,7 +8,7 @@ This workshop introduces Wikibase and associated applications for data creation,
 
 The webinar includes a demonstration of the steps for installing Wikibase and Pywikibot on an Amazon Elastic Compute Cloud (EC2) virtual machine, running an image of the Amazon Linux system, and batch loading some sample data. 
 
-You can [see the script used for that demonstration](Demonstration_Script), and try the steps yourself. 
+You can [see the script used for that demonstration](Demonstration-Script), and try the steps yourself. 
 
 ### Related Resources
 
