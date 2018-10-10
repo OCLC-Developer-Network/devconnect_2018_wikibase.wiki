@@ -8,7 +8,7 @@ This script was used in the webinar to demonstrate how to install and launch Wik
 
 Connect to your EC2 instance via SSH with a private key, and logon with username ec2-user.
 
-The following steps should work with any Linux or Mac machine, and may work in a virtual Linux machine under Windows:
+The following steps should work with any Linux or Mac machine, and may work in a virtual Linux machine under Windows.
 
 ### 2. Install Docker
 
@@ -124,3 +124,7 @@ python pwb.py /scripts/userscripts/load.py
 ```
   
 (If you named your wikibase's pywikibot family something other than "devnetdemo", you'll have to hunt down that line in the load.py file and update it.  Sorry about that!)
+
+### Related Resources
+
+[View other resources describing Wikibase and the Docker deployment.](Related-Resources)
