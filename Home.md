@@ -1,8 +1,6 @@
 # Using Wikibase as a platform for library linked data management and discovery
 
-OCLC DevConnect Online, 16 October 2018
-
-[Webinar website](https://www.oclc.org/en/events/2018/devconnect-online-workshops/wikibase-as-platform-for-library-linked-data-management-and-discovery.html)
+[OCLC DevConnect Online webinar](https://www.oclc.org/en/events/2018/devconnect-online-workshops/wikibase-as-platform-for-library-linked-data-management-and-discovery.html), 16 October 2018
 
 This workshop introduces Wikibase and associated applications for data creation, editing, and discovery. Learn the steps required to deploy and configure a stand-alone instance of Wikibase, and load data into it for a set of bibliographic entities. You’ll then be able to use that Wikibase instance to test entity creation and editing, experiment with batch processing using the Pywikibot Python library, and try out a SPARQL endpoint for a triplestore based on the Wikibase data.
 
