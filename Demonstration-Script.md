@@ -1,4 +1,4 @@
-This script was used in the OCLC DevConnect Online webinar to demonstrate how to install and launch Wikibase and related applications using Docker.  Steps 1 through 5 were not part of the demonstration, but are in these notes for those who want to try and replicate the process and want to try this in the Amazon EC2 cloud and/or are looking for guidance on installing Docker, git, and Python.
+This script was used in the [OCLC DevConnect Online webinar](https://www.oclc.org/en/events/2018/devconnect-online-workshops/wikibase-as-platform-for-library-linked-data-management-and-discovery.html) to demonstrate how to install and launch Wikibase and related applications using Docker.  Steps 1 through 5 were not part of the demonstration, but are in these notes for those who want to try and replicate the process and want to try this in the Amazon EC2 cloud and/or are looking for guidance on installing Docker, git, and Python.
 
 ### 1. Create an Amazon Web Service (AWS) Elastic Compute Cloud (EC2) instance
 
