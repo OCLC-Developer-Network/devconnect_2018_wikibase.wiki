@@ -1,6 +1,6 @@
 # Using Wikibase as a platform for library linked data management and discovery
 
-OCLC Developer Network Webinar, 16 October 2018
+OCLC DevConnect Online, 16 October 2018
 
 [Webinar website](https://www.oclc.org/en/events/2018/devconnect-online-workshops/wikibase-as-platform-for-library-linked-data-management-and-discovery.html)
 
