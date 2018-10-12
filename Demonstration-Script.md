@@ -54,12 +54,6 @@ docker-compose up
      
 If all goes well, the Wikibase UI should be available for your EC2 site’s IP address and public DNS on port 8181, and the SPARQL UI should be running on port 8282.  An updater script should be checking for Wikibase data changes every 10 seconds, synchronizing data in the SPARQL servers Blazegraph triplestore.  Go to your IP address (or localhost if running on a notebook) with those two ports and see if Wikibase is up and running.
 
-The Wikibase site is automatically configured with a username (Admin) and password (adminpass).  Login to the Wikibase UI with those credentials.
-
-We want to create a "bot password" associated with the Admin account, for Pywikibot scripts to use.  To do that, find the "Special pages" link on the left-hand side of the Wikibase screen, select that, and scroll down to its "Users and Rights" section, and select the link to "Bot passwords". Enter the bot name "bot", and click "Create".  Check the boxes for "High-volume editing", "Edit existing pages", and "Create, edit, and move pages", then click Create.
-
-You should see a new bot password, something like "bot@rer5mtkvfvhui36ata36ac7nrmfaclrn".  Make a note of that, as you'll need it later when we configure Pywikibot.
-
 ### 7. Install Pywikibot
 
 Pywikibot is a Python library that provides support for creating and editing entity data in Wikibase.  [Pywikibot Documentation](https://www.mediawiki.org/wiki/Manual:Pywikibot/Installation)
@@ -90,21 +84,17 @@ Generate a user-config.py file for your new wiki family by entering the command
 python pwb.py generate_user_files
 ```
   
-You should see your new family name in the prompted list of families.  Select it, select the default language ('en'), enter "Admin" as your username (Wikibase is pre-configured with that username and a default password), and respond with "No" for the other prompts to add other users or bot passwords.
+You should see your new family name in the prompted list of families.  Select it, select the default language ('en'), enter "Admin" as your username (Wikibase is pre-configured with that username and a default password), and respond with "No" for the prompt for adding more projects.
 
-There are a couple of other changes to make to the user-config.py file.  Open it up with a text editor, and look for the line that reads `password_file = None` and change it to `password_file = "password"`
+Respond with "Yes" for the prompt "Do you want to add a BotPassword for Admin?".  Enter "bot" as the bot name.  You'll then be prompted for a bot password.  That needs to be created using the Wikibase user interface.  
 
-Later we'll be adding our Wikibase bot password to a file with that name.  
+The Wikibase site is automatically configured with a username (Admin) and password (adminpass).  Login to the Wikibase UI with those credentials.
 
-Also look for the line that reads `put_throttle = 10` and change it to `put_throttle = 0`.
+To create a bot password, find the "Special pages" link on the left-hand side of the Wikibase screen, select that, and scroll down to its "Users and Rights" section, and select the link to "Bot passwords". Enter the bot name "bot", and click "Create".  Check the boxes for "High-volume editing", "Edit existing pages", and "Create, edit, and move pages", then click Create.
 
-The setting for "put_throttle" is the number of seconds Pywikibot will wait between commands sent to its target wiki.  So as not to swamp other shared systems like Wikidata, it is set by default to 10 seconds.  But for our instance we can send commands without pausing, so we set it to 0 seconds.
+You should see a new bot password, something like "bot@rer5mtkvfvhui36ata36ac7nrmfaclrn".  Copy that to the clipboard, and then back at the command line where you're setting up the user-config.py file, paste in that value as the bot password.
 
-Finally, in the core directory create a file named "password", and enter your Wikibase Admin account's bot password there (the bot password created and (hopefully!) noted in an earlier step), using this text pattern (supplying your own password in place of the one shown here):
-
-```
-("Admin", "bot@2li3nfhikmtu9c0pev15om7c9lik3vqc")
-```
+There in another change to make to the user-config.py file.  Open it up with a text editor.  Look for the line that reads `put_throttle = 10` and change it to `put_throttle = 0`.  The setting for "put_throttle" is the number of seconds Pywikibot will wait between commands sent to its target wiki.  So as not to swamp other shared systems like Wikidata, it is set by default to 10 seconds.  But for our instance we can send commands without pausing, so we set it to 0 seconds.
 
 ### 9. Loading sample data for properties and items
 
