@@ -131,6 +131,36 @@ SELECT ?sLabel ?oLabel WHERE {
 
 ### 11. Customizing Wikibase
 
+There are many ways to customize the Wikibase user experience, by modifying its settings, changing the default user interface "skin", and adding other Wikibase extensions.  The default configuration is set in a file called `LocalSettings.php.template`, found in the `wikibase-docker/wikibase/1.30/base` path.  When the wikibase docker image is started, that file is used to create `/var/www/html/LocalSettings.php` in the docker container.
+
+To over-ride the default and make modifications to the LocalSettings.php file, copy `wikibase-docker/wikibase/1.30/base/LocalSettings.template.php` to your wikibase-docker path (the path that includes docker-compose.yml).
+
+```
+cd ~/wikibase-docker
+cp wikibase/1.30/base/LocalSettings.php.template .
+```
+
+Then edit the docker-compose.yml file, and in the services:wikibase: section, change the volumes: settings to over-ride the LocalSettings.template.php with your local file system copy, adding a new entry after the existing volume entry for mediawiki-images-data:
+
+```
+volumes:
+      - mediawiki-images-data:/var/www/html/images
+      - ./LocalSettings.php.template:/LocalSettings.php.template
+```
+
+Now, modify your local copy of LocalSettings.php.template to adjust its settings for who can edit the site.  By default, anyone can edit and create accounts, without being logged on.  We'll change that by adding these two new lines to the local settings, after the default Site Settings, around line 38:
+
+```
+${DOLLAR}wgGroupPermissions['*']['edit'] = false;
+${DOLLAR}wgGroupPermissions['*']['createaccount'] = false;
+```
+
+The wikibase container will need to be restarted for this change to take effect.  This command should do the trick:
+
+```
+docker-compose up --no-deps -d wikibase
+```
+After Wikibase restarts, without logging in try to create a new item or account. The system should respond to those attempts with an error message, indicating that you do not have permissions.  
 
 ### Related Resources
 
