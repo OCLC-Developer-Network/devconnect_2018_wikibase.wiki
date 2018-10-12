@@ -108,16 +108,16 @@ Finally, in the core directory create a file named "password", and enter your Wi
 
 ### 9. Loading sample data for properties and items
 
-This project includes a Python script that reads in pre-assembled sample data for Wikibase items and properties from tab-delimited text files, and uses Pywikibot to create the entities in our Wikibase instance.  By convention, user-developed scripts that interact with Pywikibot are stored in its core/scripts/userscripts path.  To retrieve the sample script and data files and copy them to that path, change to that path and send this git command to download the files: 
+For this presentation, a git repository includes a Python script that reads in pre-assembled data for Wikibase items and properties from tab-delimited text files, and uses Pywikibot to create the entities in our Wikibase instance.  By convention, user-developed scripts that interact with Pywikibot are stored in its core/scripts/userscripts path.  These steps will clone the git repository, navigate to its "app" directory, and copy its data and python script files to that pywikibot path: 
 
 ```
 cd ~
 git clone https://github.com/OCLC-Developer-Network/devconnect_2018_wikibase.git
-cd devconnect_2018_wikibase/sample
+cd devconnect_2018_wikibase/app
 cp * ../../pywikibot/core/scripts/userscripts/.
 ```
 
-Then try loading the sample data into your Wikibase, from the command line in the core directory, with the command:
+From the command line in the pywikibot/core directory, load the item and property data into your Wikibase with these commands:
 
 ```
 cd ~/pywikibot/core
