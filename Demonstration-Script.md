@@ -116,6 +116,19 @@ python pwb.py /scripts/userscripts/load.py
   
 (If you named your wikibase's pywikibot family something other than "devnetdemo", you'll have to hunt down that line in the load.py file and update it.  Sorry about that!)
 
+10. Testing the SPARQL Query Service
+
+After data has been successfully loaded, you can use the SPARQL Query Service running on port 8282 to query the structured data in Wikibase.  (An updater script has been watching as Wikibase changes are made, and importing that data into its triplestore.)
+
+For example, to see the subclass/class relationships in the initial set of items that have been added, try a SPARQL query like:
+
+```
+SELECT ?sLabel ?oLabel WHERE {
+  ?s wdt:P8 ?o.
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "[AUTO_LANGUAGE],en". }
+}
+```
+
 ### Related Resources
 
 [View other resources describing Wikibase and the Docker deployment.](Related-Resources)
