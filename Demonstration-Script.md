@@ -129,6 +129,9 @@ SELECT ?sLabel ?oLabel WHERE {
 }
 ```
 
+### 11. Customizing Wikibase
+
+
 ### Related Resources
 
 [View other resources describing Wikibase and the Docker deployment.](Related-Resources)
