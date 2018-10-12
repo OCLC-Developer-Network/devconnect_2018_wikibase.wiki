@@ -92,7 +92,7 @@ The Wikibase site is automatically configured with a username (Admin) and passwo
 
 To create a bot password, find the "Special pages" link on the left-hand side of the Wikibase screen, select that, and scroll down to its "Users and Rights" section, and select the link to "Bot passwords". Enter the bot name "bot", and click "Create".  Check the boxes for "High-volume editing", "Edit existing pages", and "Create, edit, and move pages", then click Create.
 
-You should see a new bot password, something like "bot@rer5mtkvfvhui36ata36ac7nrmfaclrn".  Copy that to the clipboard, and then back at the command line where you're setting up the user-config.py file, paste in that value as the bot password.
+You should see a new bot password, something like "rer5mtkvfvhui36ata36ac7nrmfaclrn".  Copy that to the clipboard, and then back at the command line where you're setting up the user-config.py file, paste in that value as the bot password.
 
 There in another change to make to the user-config.py file.  Open it up with a text editor.  Look for the line that reads `put_throttle = 10` and change it to `put_throttle = 0`.  The setting for "put_throttle" is the number of seconds Pywikibot will wait between commands sent to its target wiki.  So as not to swamp other shared systems like Wikidata, it is set by default to 10 seconds.  But for our instance we can send commands without pausing, so we set it to 0 seconds.
 
