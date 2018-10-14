@@ -81,7 +81,7 @@ and supply a URL for your wikibase host (since we're running Pywikibot on the sa
 Generate a user-config.py file for your new wiki family by entering the command
 
 ```
-python pwb.py generate_user_files
+python pwb.py generate_user_files.py
 ```
   
 You should see your new family name in the prompted list of families.  Select it, select the default language ('en'), enter "Admin" as your username (Wikibase is pre-configured with that username and a default password), and respond with "No" for the prompt for adding more projects.
