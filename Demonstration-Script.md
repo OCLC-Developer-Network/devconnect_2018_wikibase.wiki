@@ -111,7 +111,7 @@ From the command line in the pywikibot/core directory, load the item and propert
 
 ```
 cd ~/pywikibot/core
-python pwb.py /scripts/userscripts/load.py
+python pwb.py scripts/userscripts/load.py
 ```
   
 (If you named your wikibase's pywikibot family something other than "devnetdemo", you'll have to hunt down that line in the load.py file and update it.  Sorry about that!)
