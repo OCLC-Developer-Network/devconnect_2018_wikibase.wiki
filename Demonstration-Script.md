@@ -78,7 +78,7 @@ Pywikibot is designed to work with any one of a number of "families" of wikis.  
 python generate_family_file.py
 ```
   
-and supply a URL for your wikibase host (since we're running Pywikibot on the same machine as our host, http://localhost:8181/w/ should work) and supply a brief family name (like "devnetdemo").  This will create a file in the pywikibot/core/pywikibot/families path, called `devnetdemo_family.py`
+and supply a URL for your wikibase host (since we're running Pywikibot on the same machine as our host, http://localhost:8181/w/ should work) and supply a brief family name (like "devnetdemo").  This will create a file in the `pywikibot/core/pywikibot/families` path, called `devnetdemo_family.py`
 
 We want to make a small addition to that family file definition, to tell Pywikibot how to handle adding statements for geo-locations.  It needs to know the URL for a "globe" to associate the coordinates with.  We'll just add a way for it to understand the "earth" globe, for now.  To make this change, navigate to the directory where the family files are located (`cd ~/pywikibot/core/pywikibot/families`), and add the following to the end of the file, and save your changes:
 
