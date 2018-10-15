@@ -114,7 +114,7 @@ For this presentation, a git repository includes a Python script that reads in p
 cd ~
 git clone https://github.com/OCLC-Developer-Network/devconnect_2018_wikibase.git
 cd devconnect_2018_wikibase/app
-cp * .~/pywikibot/core/scripts/userscripts/.
+cp * ~/pywikibot/core/scripts/userscripts/.
 ```
 
 From the command line in the pywikibot/core directory, load the item and property data into your Wikibase with these commands:
