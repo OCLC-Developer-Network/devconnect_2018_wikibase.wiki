@@ -70,13 +70,23 @@ cd core
 
 ### 8. Configuring Pywikibot
 
+#### Generate a definition for our Wikibase "family"
+
 Pywikibot is designed to work with any one of a number of "families" of wikis.  Out of the box, it's configured to work with Wikipedia, Wikidata, and assorted other wikis.  We're launching our own brand new wiki, which it doesn't yet know about. So we'll want to create a family configuration.  Run this script:
 
 ```
 python generate_family_file.py
 ```
   
-and supply a URL for your wikibase host (since we're running Pywikibot on the same machine as our host, http://localhost:8181/w/ should work) and supply a brief family name (like "devnetdemo").
+and supply a URL for your wikibase host (since we're running Pywikibot on the same machine as our host, http://localhost:8181/w/ should work) and supply a brief family name (like "devnetdemo").  This will create a file in the pywikibot/core/pywikibot/families path, called `devnetdemo_family.py`
+
+We want to make a small addition to that family file definition, to tell Pywikibot how to handle adding statements for geo-locations.  It needs to know the URL for a "globe" to associate the coordinates with.  We'll just add a way for it to understand the "earth" globe, for now.  To make this change, navigate to the directory where the family files are located (`cd ~/pywikibot/core/pywikibot/families`), and add the following to the end of the file, and save your changes:
+
+```
+    def globes(self, code):
+        return {'earth': 'http://www.wikidata.org/entity/Q2'}
+```
+#### Generate a user configuration, including a bot password
 
 Generate a user-config.py file for your new wiki family by entering the command
 
@@ -94,7 +104,7 @@ To create a bot password, find the "Special pages" link on the left-hand side of
 
 You should see a new bot password, something like "rer5mtkvfvhui36ata36ac7nrmfaclrn".  Copy that to the clipboard, and then back at the command line where you're setting up the user-config.py file, paste in that value as the bot password.
 
-There in another change to make to the user-config.py file.  Open it up with a text editor.  Look for the line that reads `put_throttle = 10` and change it to `put_throttle = 0`.  The setting for "put_throttle" is the number of seconds Pywikibot will wait between commands sent to its target wiki.  So as not to swamp other shared systems like Wikidata, it is set by default to 10 seconds.  But for our instance we can send commands without pausing, so we set it to 0 seconds.
+There in another change to make to the user-config.py file, and unfortunately it needs to be made manually.  Open it up with a text editor.  Look for the line that reads `put_throttle = 10` and change it to `put_throttle = 0`.  The setting for "put_throttle" is the number of seconds Pywikibot will wait between commands sent to its target wiki.  So as not to swamp other shared systems like Wikidata, it is set by default to 10 seconds.  But for our instance we can send commands without pausing, so we set it to 0 seconds.
 
 ### 9. Loading sample data for properties and items
 
