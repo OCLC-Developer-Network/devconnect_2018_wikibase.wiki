@@ -78,7 +78,7 @@ Pywikibot is designed to work with any one of a number of "families" of wikis.  
 python generate_family_file.py
 ```
   
-and supply a URL for your wikibase host (since we're running Pywikibot on the same machine as our host, `http://localhost:8181/w`/ should work) and supply the family name `devnetdemo`.  This will create a file in the `pywikibot/core/pywikibot/families` path, called `devnetdemo_family.py`
+and supply a URL for your Wikibase host (since we're running Pywikibot on the same machine as our Wikibase host, `http://localhost:8181/w`/ will work) and supply the family name `devnetdemo`.  This will create a file in the `pywikibot/core/pywikibot/families` path, called `devnetdemo_family.py`
 
 We want to make a small addition to that family file definition, to tell Pywikibot how to handle adding statements for geo-locations.  It needs to know the URL for a "globe" to associate the coordinates with.  We'll just add a way for it to understand the "earth" globe, for now.  To make this change, navigate to the directory where the family files are located (`cd ~/pywikibot/core/pywikibot/families`), and add the following to the end of the file, and save your changes:
 
@@ -93,10 +93,25 @@ Generate a user-config.py file for your new wiki family by entering the command
 ```
 python pwb.py generate_user_files.py
 ```
-  
-You should see your new family name in the prompted list of families.  Select it, select the default language ('en'), enter "Admin" as your username (Wikibase is pre-configured with that username and a default password), and respond with "No" for the prompt for adding more projects.
 
-Respond with "Yes" for the prompt "Do you want to add a BotPassword for Admin?".  Enter "bot" as the bot name.  You'll then be prompted for a bot password.  That needs to be created using the Wikibase user interface.  
+You should see your new family name in the prompted list of families.  Select it, select the default language ('en'), enter "Admin" as your username (Wikibase is pre-configured with that username and a default password), and respond with "No" for the prompt for adding more projects.  Respond with "Yes" for the prompt "Do you want to add a BotPassword for Admin?".  Enter "bot" as the bot name.  You'll then be prompted for a bot password.  That needs to be created using the Wikibase user interface.  
+
+Here's what that interaction looks like:
+
+```
+Select family of sites we are working on, just enter the number or name (default: wikipedia): **2**
+The only known language: en
+The language code of the site we're working on (default: en):
+Username on en:devnetdemo: **Admin**
+Do you want to add any other projects? ([y]es, [N]o): **n**
+Do you want to add a BotPassword for Admin? ([y]es, [N]o, [q]uit): **y**
+See https://www.mediawiki.org/wiki/Manual:Pywikibot/BotPasswords to
+know how to get codes.Please note that plain text in
+/home/ec2-user/pywikibot/core/user-password.py and anyone with read
+access to that directory will be able read the file.
+BotPassword's "bot name" for Admin: **bot**
+BotPassword's "password" for "bot" (no characters will be shown):
+```
 
 The Wikibase site is automatically configured with a username (Admin) and password (adminpass).  Login to the Wikibase UI with those credentials.
 
