@@ -99,17 +99,17 @@ You should see your new family name in the prompted list of families.  Select it
 Here's what that interaction looks like:
 
 ```
-Select family of sites we are working on, just enter the number or name (default: wikipedia): **2**
+Select family of sites we are working on, just enter the number or name (default: wikipedia): 2
 The only known language: en
 The language code of the site we're working on (default: en):
-Username on en:devnetdemo: **Admin**
-Do you want to add any other projects? ([y]es, [N]o): **n**
-Do you want to add a BotPassword for Admin? ([y]es, [N]o, [q]uit): **y**
+Username on en:devnetdemo: Admin
+Do you want to add any other projects? ([y]es, [N]o): n
+Do you want to add a BotPassword for Admin? ([y]es, [N]o, [q]uit): y
 See https://www.mediawiki.org/wiki/Manual:Pywikibot/BotPasswords to
 know how to get codes.Please note that plain text in
 /home/ec2-user/pywikibot/core/user-password.py and anyone with read
 access to that directory will be able read the file.
-BotPassword's "bot name" for Admin: **bot**
+BotPassword's "bot name" for Admin: bot
 BotPassword's "password" for "bot" (no characters will be shown):
 ```
 
