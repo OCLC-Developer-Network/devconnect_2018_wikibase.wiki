@@ -75,7 +75,7 @@ cd core
 Pywikibot is designed to work with any one of a number of "families" of wikis.  Out of the box, it's configured to work with Wikipedia, Wikidata, and assorted other wikis.  We're launching our own brand new wiki, which it doesn't yet know about. So we'll want to create a family configuration.  Run this script:
 
 ```
-python generate_family_file.py
+python pwb.py generate_family_file.py
 ```
   
 and supply a URL for your Wikibase host (since we're running Pywikibot on the same machine as our Wikibase host, `http://localhost:8181/w`/ will work) and supply the family name `devnetdemo`.  This will create a file in the `pywikibot/core/pywikibot/families` path, called `devnetdemo_family.py`
