@@ -119,7 +119,7 @@ To create a bot password, find the "Special pages" link on the left-hand side of
 
 You should see a new bot password, something like "rer5mtkvfvhui36ata36ac7nrmfaclrn".  Copy that to the clipboard, and then back at the command line where you're setting up the user-config.py file, paste in that value as the bot password.
 
-There in another change to make to the user-config.py file, and unfortunately it needs to be made manually.  Open it up with a text editor.  Look for the line that reads `put_throttle = 10` and change it to `put_throttle = 0`.  The setting for "put_throttle" is the number of seconds Pywikibot will wait between commands sent to its target wiki.  So as not to swamp other shared systems like Wikidata, it is set by default to 10 seconds.  But for our instance we can send commands without pausing, so we set it to 0 seconds.
+There is another change to make to the user-config.py file, and unfortunately it needs to be made manually.  Open it up with a text editor.  Look for the line that reads `put_throttle = 10` and change it to `put_throttle = 0`.  The setting for "put_throttle" is the number of seconds Pywikibot will wait between commands sent to its target wiki.  So as not to swamp other shared systems like Wikidata, it is set by default to 10 seconds.  But for our instance we can send commands without pausing, so we set it to 0 seconds.
 
 ### 9. Loading sample data for properties and items
 
